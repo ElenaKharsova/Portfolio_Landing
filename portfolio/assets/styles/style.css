@@ -1,0 +1,878 @@
+:root {
+  --main-color: #000000;
+  --second-color: #FF3C3C;
+  --txt-main-color: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+p,
+h2,
+h3,
+ul,
+li {
+  padding: 0;
+  margin: 0;
+}
+
+a,
+a:active {
+  text-decoration: none;
+  color: inherit;
+}
+
+a {
+  transition: color 0.25s ease;
+}
+
+a:active {
+  cursor: pointer;
+  color: var(--second-color);
+}
+
+@media (min-width: 769px) {
+  a:hover {
+    cursor: pointer;
+    color: var(--second-color);
+  }
+}
+
+li {
+  list-style: none;
+}
+
+.wrap {
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.bg_color {
+  background-color: var(--main-color);
+  color: var(--txt-main-color);
+}
+
+@font-face {
+  font-family: Oswald;
+  src: url("../fonts/Oswald-Regular.ttf");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: Oswald;
+  src: url("../fonts/Oswald-Light.ttf");
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: Mulish;
+  src: url("../fonts/Mulish-Medium.ttf");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: Mulish;
+  src: url("../fonts/Mulish-Regular.ttf");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: Mulish;
+  src: url("../fonts/Mulish-Italic.ttf");
+  font-weight: 400;
+  font-style: italic;
+}
+.burger-menu::before, .burger__line {
+  height: 2px;
+  position: absolute;
+  content: "";
+  background-color: var(--txt-main-color);
+  transform: rotate(0deg);
+  transition: transform 0.5s ease;
+}
+
+/* Header */
+.header {
+  height: 60px;
+}
+
+.header__wrap {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  width: 20px;
+  height: 20px;
+  fill: var(--second-color);
+}
+
+@media (max-width: 768px) {
+  .header__nav {
+    display: none;
+  }
+}
+
+.header_item {
+  padding: 0 20px;
+}
+
+.header__list > li:last-child {
+  padding-right: 0;
+}
+
+.header__list {
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Oswald";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+.header__link {
+  text-transform: uppercase;
+}
+
+.burger-menu {
+  display: none;
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+.burger-menu::before {
+  width: 12px;
+  right: 0;
+  bottom: calc(50% - 1px);
+}
+.burger-menu:active .burger__line {
+  transform: rotate(45deg);
+  top: calc(50% - 1px);
+}
+.burger-menu:active::before {
+  width: 100%;
+  transform: rotate(-45deg);
+  top: calc(50% - 1px);
+}
+@media (max-width: 768px) {
+  .burger-menu {
+    display: inline-block;
+  }
+}
+
+.burger__line {
+  width: 100%;
+  left: 0;
+  bottom: 0;
+}
+
+/* About */
+.about {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin-top: 60px;
+  margin-bottom: 20px;
+}
+@media (max-width: 768px) {
+  .about {
+    display: revert;
+  }
+}
+
+.header2 {
+  font-family: "Oswald";
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 40px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.description {
+  font-family: "Mulish";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  margin-bottom: 40px;
+}
+
+.about__photo {
+  width: 100%;
+}
+
+.about__left-part .about__photo,
+.about__central-part .about__photo,
+.about__right-part .about__photo {
+  background-size: cover;
+  background-repeat: no-repeat;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .about__right-part .about__photo {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .about__right-part .description {
+    margin-bottom: 60px;
+  }
+}
+
+/* Hero */
+.hero {
+  height: 862px;
+}
+@media (max-width: 768px) {
+  .hero {
+    height: 758px;
+  }
+}
+@media (max-width: 380px) {
+  .hero {
+    height: 888px;
+  }
+}
+
+.hero__wrap {
+  display: flex;
+  height: 100%;
+  gap: 20px;
+  padding-left: 0;
+}
+
+.vertical-sign {
+  flex: 0 0 60px;
+  min-width: 60px;
+  width: 60px;
+  height: 100%;
+  padding-top: 60px;
+  padding-bottom: 60px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 380px) {
+  .vertical-sign {
+    display: none;
+  }
+}
+
+.vertical__txt,
+.vertical__year {
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  font-family: "Mulish";
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+}
+
+.vertical__line {
+  flex: 0 1 auto;
+  content: "";
+  width: 1px;
+  height: 100%;
+  align-self: center;
+  background-color: var(--txt-main-color);
+}
+
+.hero__main-part {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 20px;
+  display: flex;
+  gap: 40px;
+  justify-content: space-between;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .hero__main-part {
+    gap: 20px;
+  }
+}
+@media (max-width: 380px) {
+  .hero__main-part {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+}
+
+.hero__description {
+  flex: 1 1 0%;
+  align-self: flex-start;
+  padding-top: 160px;
+}
+@media (max-width: 380px) {
+  .hero__description {
+    padding-top: 60px;
+  }
+}
+
+.hero__counter {
+  display: flex;
+  gap: 60px;
+}
+@media (max-width: 380px) {
+  .hero__counter {
+    gap: 59px;
+  }
+}
+
+.counter__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-left: 27px;
+}
+.counter__item::before {
+  position: absolute;
+  content: "+";
+  left: 0;
+  top: 0;
+}
+
+.counter__number,
+.counter__item::before {
+  font-family: "Oswald";
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 54px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.counter__txt {
+  padding-top: 8px;
+  font-family: "Mulish";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+.hero__header {
+  margin: 40px 0;
+  font-family: "Oswald";
+  font-size: clamp(28px, 8.06vw, 116px);
+  font-weight: 300;
+  line-height: 132px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+@media (max-width: 768px) {
+  .hero__header {
+    font-size: clamp(28px, -11.18px + 10.31vw, 68px);
+    line-height: 80px;
+  }
+}
+@media (max-width: 380px) {
+  .hero__header {
+    font-size: 56px;
+    line-height: 64px;
+  }
+}
+
+.hero__title {
+  font-family: "Oswald";
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.hero__central-part {
+  flex: 0 1 220px;
+  min-width: 0;
+}
+@media (max-width: 768px) {
+  .hero__central-part {
+    display: none;
+  }
+}
+
+.hero__central-part__photo {
+  width: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.hero__right-part {
+  height: 100%;
+  display: flex;
+  flex: 0 1 280px;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 60px 0;
+  box-sizing: border-box;
+}
+@media (max-width: 768px) {
+  .hero__right-part {
+    flex: 0 1 220px;
+  }
+}
+@media (max-width: 380px) {
+  .hero__right-part {
+    padding: 0;
+    flex: 0 1 0%;
+    max-width: 220px;
+    align-self: flex-end;
+  }
+}
+
+.hero__right-part__photo {
+  align-self: flex-end;
+  width: 100%;
+  background-repeat: no-repeat;
+}
+
+.hero__right-part__txt {
+  text-align: right;
+  min-width: 0;
+  font-family: "Mulish";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+@media (max-width: 380px) {
+  .hero__right-part__txt {
+    margin-top: 60px;
+  }
+}
+
+.scroll {
+  position: absolute;
+  bottom: 60px;
+  left: 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+@media (max-width: 380px) {
+  .scroll {
+    display: none;
+  }
+}
+.scroll:hover {
+  cursor: pointer;
+  opacity: 60%;
+}
+
+.scroll__txt {
+  margin-bottom: 0;
+}
+
+.scroll__arrow {
+  width: 24px;
+  height: 24px;
+}
+
+/* Portfolio */
+.portfolio__wrap {
+  height: 914px;
+  padding-top: 60px;
+}
+
+.portfolio__description {
+  max-width: 360px;
+}
+
+.slider {
+  position: relative;
+  width: 100%;
+  height: 654px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-owerflow-scrolling: touch;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.slider::webkit-scrollbar {
+  display: none;
+}
+
+.slider__track {
+  display: flex;
+  height: 100%;
+  gap: clamp(12px, 2vw, 20px);
+  padding: 0 20px;
+  align-items: center;
+}
+.slider__track > *:nth-child(7n) {
+  align-self: flex-end;
+}
+.slider__track > *:nth-child(3n) {
+  align-self: flex-start;
+}
+
+.slider__item {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+}
+
+.slider__img {
+  display: block;
+  height: auto;
+}
+
+.slider__zones {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 30% 40% 30%;
+  pointer-events: none;
+}
+@media (max-width: 380px) {
+  .slider__zones {
+    grid-template-columns: 50% 50%;
+  }
+}
+
+.zone__item {
+  border: 0;
+  background: 0;
+  padding: 0;
+}
+
+@media (max-width: 380px) {
+  .zone_center {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .slider__zones {
+    pointer-events: auto;
+  }
+  .zone__item.zone__item--idle {
+    cursor: default;
+  }
+}
+/* Price */
+.price {
+  padding: 60px 20px;
+  flex: 1 0 736px;
+}
+
+.header3 {
+  font-family: "Oswald";
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.price__main {
+  margin-bottom: 40px;
+}
+
+.price__main .description {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .price-list__wrap {
+    padding: 0 34px;
+  }
+}
+@media (max-width: 380px) {
+  .price-list__wrap {
+    padding: 0 10px;
+  }
+}
+
+.price-list {
+  width: 100%;
+  min-height: 500px;
+  display: flex;
+  gap: 40px;
+  justify-content: space-between;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .price-list {
+    display: grid;
+    height: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+@media (max-width: 380px) {
+  .price-list {
+    display: revert;
+  }
+}
+
+.price-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 500px;
+  padding: 24px;
+  border: 1px solid var(--main-color);
+  transition: color 0.75s ease, background-color 0.75s ease;
+  transition: border-color 0.5s ease;
+}
+@media (min-width: 769px) {
+  .price-card:hover {
+    border-color: var(--second-color);
+    cursor: pointer;
+  }
+}
+@media (max-width: 380px) {
+  .price-card {
+    margin-top: 20px;
+  }
+}
+
+.card__price,
+.btn {
+  font-family: "Oswald";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+.price-card__description {
+  font-family: "Mulish";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  font-style: italic;
+  padding-bottom: 12px;
+}
+
+.btn {
+  width: 100%;
+  height: 60px;
+  padding: 18px 20px;
+  margin: 0;
+  text-transform: uppercase;
+  background-color: var(--main-color);
+  color: var(--txt-main-color);
+  border: none;
+  transition: color 0.75s ease, background-color 0.75s ease;
+}
+
+@media (min-width: 769px) {
+  .price-card:hover .btn,
+  .btn:hover {
+    background-color: var(--second-color);
+    color: var(--main-color);
+    cursor: pointer;
+  }
+}
+
+.option__list {
+  padding: 12px 24px 12px 0;
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.options__item {
+  margin: 0;
+  list-style: square;
+}
+
+/* FAQ */
+.faq {
+  padding: 60px 0;
+}
+
+.faq__wrap {
+  display: flex;
+  gap: 40px;
+}
+@media (max-width: 768px) {
+  .faq__wrap {
+    display: revert;
+  }
+}
+
+.faq__main {
+  width: 50%;
+}
+@media (max-width: 768px) {
+  .faq__main {
+    width: 100%;
+  }
+}
+
+.faq__main .description {
+  margin-top: 12px;
+}
+
+.accordion {
+  width: 50%;
+}
+@media (max-width: 768px) {
+  .accordion {
+    width: 100%;
+  }
+}
+
+.accordion__item {
+  border-bottom: 1px solid var(--txt-main-color);
+}
+
+.accordion__question {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+  transition: color 0.5s ease;
+}
+
+@media (min-width: 769px) {
+  .accordion__question:hover {
+    cursor: pointer;
+    color: var(--second-color);
+  }
+}
+
+.accordion__answer {
+  padding-bottom: 20px;
+  margin-bottom: 0;
+}
+
+.accordion__answer:not([data-state=open]) {
+  display: none;
+}
+
+/* Footer */
+.signup {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px 20px 20px;
+}
+@media (max-width: 380px) {
+  .signup {
+    display: revert;
+  }
+}
+
+.signup__header {
+  margin-bottom: 20px;
+}
+
+.input-field {
+  box-sizing: border-box;
+  max-width: 380px;
+  width: 100%;
+  height: 58px;
+  padding-left: 12px;
+  border: 1px solid var(--main-color);
+  box-sizing: border-box;
+  transition: border-color 0.5s ease;
+  outline: none;
+}
+.input-field::placeholder {
+  font-family: "Oswald";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.input-field:active,
+.input-field:focus-within {
+  border-color: var(--second-color);
+  cursor: pointer;
+}
+
+@media (min-width: 769px) {
+  .input-field:hover {
+    border-color: var(--second-color);
+    cursor: pointer;
+  }
+}
+
+.signup__btn {
+  width: 200px;
+  flex: 0 0 200px;
+  padding: 0;
+}
+@media (max-width: 380px) {
+  .signup__btn {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+}
+
+.signup__form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+@media (max-width: 380px) {
+  .signup__form {
+    flex-direction: column;
+  }
+}
+
+.social {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.social-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+@media (max-width: 380px) {
+  .social-list {
+    flex-direction: column;
+  }
+}
+
+.social-item {
+  padding: 18px 20px;
+}
+
+.social-link {
+  font-family: "Oswald";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+/*# sourceMappingURL=style.css.map */

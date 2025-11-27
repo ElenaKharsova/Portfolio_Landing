@@ -1,0 +1,95 @@
+@use "../abstracts/mixins" as mixins;
+
+/* Footer */
+.signup {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px 20px 20px;
+
+  @include mixins.media-phone {
+    display: revert;
+  }
+}
+
+.signup__header {
+  margin-bottom: 20px;
+}
+
+.input-field {
+  box-sizing: border-box;
+  max-width: 380px;
+  width: 100%;
+  height: 58px;
+  padding-left: 12px;
+  border: 1px solid var(--main-color);
+  box-sizing: border-box;
+  transition: border-color 0.5s ease;
+  outline: none;
+
+  &::placeholder {
+  @include mixins.font($fontfamily: 'Oswald', $size: 16px, $weight: 400, $line-height:24px);
+  text-transform: uppercase;
+}
+}
+
+.input-field:active,
+.input-field:focus-within {
+  border-color: var(--second-color);
+  cursor: pointer;
+}
+
+.input-field:hover {
+  @include mixins.media-desktop {
+    border-color: var(--second-color);
+    cursor: pointer;
+  }
+}
+
+.signup__btn {
+  width: 200px;
+  flex: 0 0 200px;
+  padding: 0;
+
+  @include mixins.media-phone {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+}
+
+.signup__form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+
+  @include mixins.media-phone {
+    flex-direction: column;
+  }
+}
+
+.social {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.social-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  @include mixins.media-phone {
+    flex-direction: column;
+  }
+}
+
+.social-item {
+  padding: 18px 20px;
+}
+
+.social-link {
+  @include mixins.font($fontfamily: 'Oswald', $size: 16px, $weight: 400, $line-height:24px);
+  text-transform: uppercase;
+}

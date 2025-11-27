@@ -1,0 +1,90 @@
+@use "../abstracts/mixins" as mixins;
+@use "../abstracts/placeholders" as *;
+
+
+/* FAQ */
+.faq {
+  padding: 60px 0;
+  min-height: 611px;
+}
+
+.faq__wrap {
+  display: flex; 
+  gap: 40px;
+
+  @include mixins.media-tablet {
+    display: revert;
+  }
+}
+
+.faq__main {
+  width: 50%;
+
+  @include mixins.media-tablet {
+    width: 100%;
+  }
+}
+
+.faq__main .description {
+  margin-top: 12px;
+}
+
+.accordion {
+  width: 50%;
+
+  @include mixins.media-tablet {
+    width: 100%;
+  }
+}
+
+.accordion__plus-btn {
+  align-self: center;
+  width: 15.5px;
+  height: 15.5px;
+  position: relative;
+
+  &::before {
+    @extend %accordion-line;
+  }
+}
+
+.plus-btn__lineV {  
+  display: inline-block;
+  transform: rotate(90deg);
+  @extend %accordion-line;
+}
+
+.plus-btn_isOpened .plus-btn__lineV {
+  display: none;
+}
+
+.accordion__item {
+  border-bottom: 1px solid var(--txt-main-color);
+}
+
+.accordion__question {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+  transition: color 0.5s ease;
+}
+
+.accordion__question:hover {
+  @include mixins.media-desktop {
+    @include mixins.hover-effect;  ;
+  }
+
+  .accordion__plus-btn::before,
+  .plus-btn__lineV {
+    background-color: var(--second-color);
+  }
+}
+
+.accordion__answer {
+  padding-bottom: 20px;
+  margin-bottom: 0;
+}
+
+.accordion__answer:not(.accordion__answer_isOpened) {
+  display: none;
+}

@@ -1,0 +1,121 @@
+@use "../abstracts/mixins" as mixins;
+
+/* Price */
+.price {
+  padding: 60px 20px;
+  flex: 1 0 736px;
+}
+
+.header3 {
+  @include mixins.font($fontfamily: 'Oswald', $size: 20px, $weight: 400, $line-height:28px);
+  text-transform: uppercase;
+}
+
+.price__main {
+  margin-bottom: 40px;
+}
+
+.price__main .description {
+  margin: 0;
+}
+
+.price-list__wrap {
+  @include mixins.media-tablet {  
+    padding: 0 34px;
+  }
+
+  @include mixins.media-phone {  
+    padding: 0 10px;
+  }
+}
+
+.price-list {
+  width: 100%;
+  min-height: 500px;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+
+  @include mixins.media-tablet {
+    display: grid;
+    height: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @include mixins.media-phone {
+    display: revert;
+  }
+}
+
+.price-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  min-height: 500px;
+  padding: 24px;
+  border: 1px solid var(--main-color);
+  transition: color 0.75s ease, background-color 0.75s ease;
+  transition: border-color 0.5s ease;
+
+  &:hover {
+    @include mixins.media-desktop {
+      border-color: var(--second-color);
+      cursor: pointer;
+    }
+  }
+
+  @include mixins.media-phone {
+    margin-top: 20px;
+  }
+}
+
+.card__price,
+.btn {
+  @include mixins.font($fontfamily: 'Oswald', $size: 16px, $weight: 400, $line-height:24px);
+}
+
+.price-card__description {
+  @include mixins.font($fontfamily: 'Mulish', $size: 16px, $weight: 400, $line-height:20px);
+  font-style: italic;
+  padding-bottom: 12px;
+}
+
+.btn {
+  width: 100%;
+  height: 60px;
+  padding: 18px 20px;
+  margin: 0;
+  text-transform: uppercase;
+  background-color: var(--main-color);
+  color: var(--txt-main-color);
+  border: none;
+  transition: color 0.75s ease, background-color 0.75s ease;
+}
+
+.price-card:hover .btn,
+.btn:hover {
+  @include mixins.media-desktop {
+    background-color: var(--second-color);
+    color: var(--main-color);
+    cursor: pointer;
+  }
+}
+
+.option__list {
+  padding: 12px 24px 12px 0;
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.options__item {
+  margin: 0;  
+  list-style: square;
+}

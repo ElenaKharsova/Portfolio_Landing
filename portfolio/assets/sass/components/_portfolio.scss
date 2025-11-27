@@ -1,0 +1,86 @@
+@use "../abstracts/mixins" as mixins;
+
+/* Portfolio */
+.portfolio__wrap {
+  height: 914px;
+  padding-top: 60px;
+}
+
+.portfolio__description {
+  max-width: 360px;
+}
+
+.slider {
+  position: relative;
+  width: 100%;
+  height: 654px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-owerflow-scrolling: touch;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+
+  &::webkit-scrollbar {
+    display: none;
+  }
+}
+
+.slider__track {
+  display: flex;
+  height: 100%;
+  gap: clamp(12px, 2vw, 20px);
+  padding: 0 20px;
+  align-items: center;
+
+  & > *:nth-child(7n){
+    align-self: flex-end;
+  }
+
+  & > *:nth-child(3n){
+    align-self: flex-start;
+  }
+}
+
+.slider__item {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+}
+
+.slider__img {
+  display: block;
+  height: auto;
+}
+
+.slider__zones {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 30% 40% 30%;
+  pointer-events: none;
+
+  @include mixins.media-phone {
+    grid-template-columns: 50% 50%;
+  }
+}
+
+.zone__item {
+  border: 0;
+  background: 0;
+  padding: 0;
+}
+
+.zone_center {
+  @include mixins.media-phone {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer:fine) {
+  .slider__zones {
+    pointer-events: auto;
+  }
+
+  .zone__item.zone__item--idle {
+    cursor: default;
+  }
+}
